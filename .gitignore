@@ -1,3 +1,4 @@
 Bin
 .DS_STORE
 compile_commands.json
+.cache

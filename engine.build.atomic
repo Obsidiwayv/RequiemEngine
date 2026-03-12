@@ -1,4 +1,4 @@
-target "requiem-#arch" {
+target "librequiem-#arch" {
     type = "library"
     library_type = "shared"
     libs = "Engine/ThirdParty"

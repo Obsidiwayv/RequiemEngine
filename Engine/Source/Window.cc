@@ -24,4 +24,6 @@ void RGameWindow::InitWindow()
         glfwSwapBuffers(Window);
         glfwPollEvents();
     }
+
+    glfwTerminate();
 }

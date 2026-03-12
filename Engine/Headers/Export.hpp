@@ -1,5 +1,5 @@
 #pragma once
 
 #if defined(__APPLE__)
-    #define RE_EXPORT __attribute__((visibility("default")))
+    #define REQUIEM_API __attribute__((visibility("default")))
 #endif

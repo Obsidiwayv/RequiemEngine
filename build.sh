@@ -1,1 +1,1 @@
-dotnet run --project Tools/Fusion/Fusion.csproj engine.build.atomic
+dotnet run --project Tools/Fusion/Fusion.csproj engine.build.atomic engine.test.atomic

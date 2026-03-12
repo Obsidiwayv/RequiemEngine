@@ -1,0 +1,12 @@
+target "requiem-test" {
+    type = "binary"
+    sources = {
+        "Test/"
+    }
+    includes = {
+        "Engine/Headers"
+    }
+    flags = {
+        "librequiem-x64.dylib"
+    }
+}

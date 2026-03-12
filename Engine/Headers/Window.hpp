@@ -1,10 +1,11 @@
 #pragma once
 
 #include "Export.hpp"
-#include "GLFW/glfw3.h"
 #include "Math/Size.hpp"
 
-class RE_EXPORT RGameWindow {
+struct GLFWwindow;
+
+class REQUIEM_API RGameWindow {
     public:
         void InitWindow();
 
