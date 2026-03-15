@@ -1,7 +1,28 @@
-#include <Window.hpp>
+#include "2d/Scene.hpp"
+#include <Renderer.hpp>
+#include <Requiem.hpp>
+#include <Windows.h>
+#include <winbase.h>
 
-int main() {
-    RGameWindow window;
-    window.InitWindow();
-    return 0;
+class TTestScene : public RScene
+{
+public:
+    TTestScene() : RScene("first") {};
+
+    void Render() override
+    {}
+};
+
+int WINAPI WinMain(
+    HINSTANCE hInstance, 
+    HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) 
+{
+    RGameWindow window {
+        .Size = {1200, 800},
+        .WindowTitle = "ElementTD"
+    };
+    
+    RScene::Create(*new TTestScene());
+
+    return window.InitWindow();
 }

@@ -1,4 +1,4 @@
-target "librequiem-#arch" {
+target "requiem-#arch" {
     type = "library"
     library_type = "shared"
     libs = "Engine/ThirdParty"
@@ -9,7 +9,11 @@ target "librequiem-#arch" {
         "Engine/Headers"
     }
     flags = {
-        "-framework Cocoa"
-        "-framework IOKit"
+        "MacOS;-framework Cocoa"
+        "MacOS;-framework IOKit"
+        "Windows;-lGdi32.lib"
+        "Windows;-lUser32.lib"
+        "Windows;-lShell32.lib"
+        "-std=c++20"
     }
 }
