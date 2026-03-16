@@ -13,16 +13,16 @@ class REQUIEM_API RScene
 public:
     RScene(std::string label);
 
-    static void Create(RScene scene);
+    static void Create(RScene* scene);
     void SetLoaded();
     void LoadResources();
-    virtual void Render();
+    virtual void Render() = 0;
 
     std::string GetLabel();
 
 
     FSceneInfo sData;
-    bool bLoaded;
+    bool bLoaded = false;
 private:
     std::string cLabel{};
 };

@@ -17,12 +17,11 @@ int WINAPI WinMain(
     HINSTANCE hInstance, 
     HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) 
 {
-    RGameWindow window {
-        .Size = {1200, 800},
-        .WindowTitle = "ElementTD"
-    };
-    
-    RScene::Create(*new TTestScene());
+    RGameWindow window;
+    window.Size = {1200, 800};
+    window.WindowTitle = "ElementTD Testing";
+
+    RScene::Create(new TTestScene());
 
     return window.InitWindow();
 }

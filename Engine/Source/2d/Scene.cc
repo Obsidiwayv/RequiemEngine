@@ -4,9 +4,14 @@
 
 RScene::RScene(std::string label) : cLabel(label) {}
 
-void RScene::Create(RScene scene)
+void RScene::Create(RScene* scene)
 {
-    gRenderer->Scenes->push_back(&scene);
+    // VERY IMPORTANT, THIS WAS A HEADACE TO FIND
+    if (gRenderer == nullptr) 
+    {
+        gRenderer = new RRenderer();
+    }
+    gRenderer->Scenes.push_back(scene);
 }
 
 std::string RScene::GetLabel()
@@ -17,6 +22,11 @@ std::string RScene::GetLabel()
 void RScene::SetLoaded() 
 {
     bLoaded = true;
+}
+
+void RScene::LoadResources() 
+{
+    SetLoaded();
 }
 
 // VIRTUAL FUNCTIONS

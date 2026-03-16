@@ -7,7 +7,7 @@
 class RRenderer;
 class RScene;
 
-static RRenderer* gRenderer = nullptr;
+extern RRenderer* gRenderer;
 
 class REQUIEM_API RRenderer 
 {
@@ -19,14 +19,14 @@ public:
     void GetScene(std::string label);
 
     // A vector of scenes
-    std::vector<RScene*>* Scenes;
+    std::vector<RScene*> Scenes;
 
     /// Currently active scene
-    RScene* ActiveScene;
+    RScene* ActiveScene = nullptr;
 
-    // Frame time limit to calcute deltatime
+    // Frame time limit to calcute fDeltaTime
     float FrameTimeLimit = 60.0;
 
-    // Current FPS
-    float FramesPerSecond = 0;
+    // Delta time calculated w/FrameTimeLimit
+    float fDeltaTime = 0;
 };

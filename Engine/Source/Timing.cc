@@ -14,5 +14,5 @@ void RTiming::UpdateDelta()
         return;
     }
 
-    gRenderer->FramesPerSecond = (&seconds - PreviousTime) / gRenderer->FrameTimeLimit;
+    gRenderer->fDeltaTime = (seconds - *PreviousTime) / gRenderer->FrameTimeLimit;
 }

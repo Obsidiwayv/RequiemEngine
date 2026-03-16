@@ -27,18 +27,13 @@ int RGameWindow::InitWindow()
     gladLoadGL(glfwGetProcAddress);
     glfwSwapInterval(1);
 
-    if (gRenderer == nullptr) 
-    {
-        gRenderer = new RRenderer();
-    }
-
     while (!glfwWindowShouldClose(Window))
     {
         glClear(GL_COLOR_BUFFER_BIT);
 
         RTiming::UpdateDelta();
 
-        if (gRenderer->ActiveScene != nullptr) 
+        if (gRenderer && gRenderer->ActiveScene != nullptr) 
         {
             // Rendering before loading is important
             gRenderer->ActiveScene->Render();
