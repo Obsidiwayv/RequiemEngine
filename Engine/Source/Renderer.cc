@@ -6,7 +6,7 @@ RRenderer* gRenderer = nullptr;
 
 RRenderer::RRenderer() {}
 
-void RRenderer::GetScene(std::string label) 
+void RRenderer::LoadScene(std::string label) 
 {
     for (RScene* lScene : Scenes)
     {

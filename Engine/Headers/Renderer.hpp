@@ -16,7 +16,7 @@ public:
     /// Set the current scene, provided a label matches
     ///
     /// CAN return a null pointer
-    void GetScene(std::string label);
+    void LoadScene(std::string label);
 
     // A vector of scenes
     std::vector<RScene*> Scenes;
