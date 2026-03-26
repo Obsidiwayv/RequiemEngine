@@ -4,6 +4,7 @@
 #include "Renderer.hpp"
 #include "2d/Scene.hpp"
 #include <GLFW/glfw3.h>
+#include <functional>
 #include <winsock.h>
 
 int RGameWindow::InitWindow() 
@@ -27,6 +28,9 @@ int RGameWindow::InitWindow()
     gladLoadGL(glfwGetProcAddress);
     glfwSwapInterval(1);
 
+    RRenderer::Check();
+    gRenderer->Window = Window;
+
     while (!glfwWindowShouldClose(Window))
     {
         glClear(GL_COLOR_BUFFER_BIT);
@@ -47,3 +51,6 @@ int RGameWindow::InitWindow()
     glfwTerminate();
     return 0;
 }
+
+void UseInput(std::function<void(int)> callback)
+{}

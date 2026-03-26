@@ -16,3 +16,11 @@ void RRenderer::LoadScene(std::string label)
         }
     }
 }
+
+void RRenderer::Check()
+{
+    if (gRenderer == nullptr) 
+    {
+        gRenderer = new RRenderer();
+    }
+}

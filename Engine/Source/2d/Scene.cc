@@ -7,11 +7,13 @@ RScene::RScene(std::string label) : cLabel(label) {}
 void RScene::Create(RScene* scene)
 {
     // VERY IMPORTANT, THIS WAS A HEADACE TO FIND
-    if (gRenderer == nullptr) 
-    {
-        gRenderer = new RRenderer();
-    }
+    RRenderer::Check();
     gRenderer->Scenes.push_back(scene);
+}
+
+void RScene::PushNode(RNode node)
+{
+    Nodes.push_back(node);
 }
 
 std::string RScene::GetLabel()

@@ -2,6 +2,8 @@
 
 #include "Export.hpp"
 #include <string>
+#include <vector>
+#include "Node.hpp"
 
 struct FSceneInfo 
 {
@@ -14,6 +16,7 @@ public:
     RScene(std::string label);
 
     static void Create(RScene* scene);
+    void PushNode(RNode node);
     void SetLoaded();
     void LoadResources();
     virtual void Render() = 0;
@@ -22,6 +25,7 @@ public:
 
 
     FSceneInfo sData;
+    std::vector<RNode> Nodes;
     bool bLoaded = false;
 private:
     std::string cLabel{};

@@ -7,6 +7,8 @@
 class RRenderer;
 class RScene;
 
+struct GLFWwindow;
+
 extern RRenderer* gRenderer;
 
 class REQUIEM_API RRenderer 
@@ -17,12 +19,17 @@ public:
     ///
     /// CAN return a null pointer
     void LoadScene(std::string label);
+    /// Will check if the renderer is a null pointer
+    /// if it is, then it will make a new renderer instance
+    static void Check();
 
     // A vector of scenes
     std::vector<RScene*> Scenes;
 
     /// Currently active scene
     RScene* ActiveScene = nullptr;
+
+    GLFWwindow* Window = nullptr;
 
     // Frame time limit to calcute fDeltaTime
     float FrameTimeLimit = 60.0;

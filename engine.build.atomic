@@ -1,12 +1,12 @@
 target "requiem-#arch" {
     type = "library"
     library_type = "shared"
-    libs = "Engine/ThirdParty"
+    libs = "Requiem/Engine/ThirdParty"
     sources = {
-        "Engine/Source/"
+        "Requiem/Engine/Source/"
     }
     includes = {
-        "Engine/Headers"
+        "Requiem/Engine/Headers"
     }
     flags = {
         "MacOS;-framework Cocoa"
