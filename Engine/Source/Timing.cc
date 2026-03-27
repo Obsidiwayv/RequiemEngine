@@ -7,12 +7,10 @@ void RTiming::UpdateDelta()
 {
     std::chrono::time_point<std::chrono::system_clock> now = std::chrono::system_clock::now();
     time_t seconds = std::chrono::system_clock::to_time_t(now);
-    
-    if (PreviousTime == nullptr) 
-    {
-        PreviousTime = &seconds;
-        return;
-    }
 
-    gRenderer->fDeltaTime = (seconds - *PreviousTime) / gRenderer->FrameTimeLimit;
+    if (PreviousTime != nullptr)
+    {
+        gRenderer->fDeltaTime = (seconds - *PreviousTime) / gRenderer->FrameTimeLimit;
+    }
+    PreviousTime = &seconds;
 }

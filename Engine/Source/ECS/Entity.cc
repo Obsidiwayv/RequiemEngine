@@ -2,7 +2,7 @@
 #include <vcruntime_typeinfo.h>
 
 template <typename T>
-RComponent REntity::GetComponent()
+T REntity::GetComponent()
 {
     for (const RComponent component : Components)
     {
