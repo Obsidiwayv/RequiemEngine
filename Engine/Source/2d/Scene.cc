@@ -4,16 +4,21 @@
 
 RScene::RScene(std::string label) : cLabel(label) {}
 
+void RScene::Load(std::string label)
+{
+    RRenderer::Get()->LoadScene(label);
+}
+
 void RScene::Create(RScene* scene)
 {
     // VERY IMPORTANT, THIS WAS A HEADACE TO FIND
     RRenderer::Check();
-    gRenderer->Scenes.push_back(scene);
+    RRenderer::Get()->Scenes.push_back(scene);
 }
 
-void RScene::PushNode(RNode node)
+void RScene::Add(REntity ent)
 {
-    Nodes.push_back(node);
+    Entities.push_back(ent);
 }
 
 std::string RScene::GetLabel()
@@ -26,11 +31,7 @@ void RScene::SetLoaded()
     bLoaded = true;
 }
 
-void RScene::LoadResources() 
-{
-    SetLoaded();
-}
-
 // VIRTUAL FUNCTIONS
 
+void RScene::LoadResources() {};
 void RScene::Render() {}

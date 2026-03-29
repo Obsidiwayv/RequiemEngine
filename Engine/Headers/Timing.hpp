@@ -1,8 +1,9 @@
 #pragma once
 
+#include "Export.hpp"
 #include <ctime>
 
-class RTiming 
+class REQUIEM_API RTiming 
 {
 public:
     static void UpdateDelta();

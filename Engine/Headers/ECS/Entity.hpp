@@ -8,6 +8,7 @@ class REQUIEM_API REntity
 {
 public:
     std::vector<RComponent> Components;
+    bool bEntityActive;
 
     template<typename T = RComponent>
     T GetComponent();

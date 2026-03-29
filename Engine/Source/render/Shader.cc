@@ -1,4 +1,5 @@
 #include "render/Shader.hpp"
+#include "Math/Matrix4.hpp"
 #include "glad/gl.h"
 #include <fstream>
 #include <sstream>
@@ -45,4 +46,29 @@ RShader::RShader(const char* vertPath, const char* fragPath)
 
     glDeleteShader(Vertex);
     glDeleteShader(Frag);
+}
+
+void RShader::SetAsDefault() 
+{
+    glUseProgram(ShaderID);
+}
+
+void RShader::SetMatrix(const char* name, const RMatrix4 matrix)
+{
+    SetAsDefault();
+    glUniformMatrix4fv(
+        glGetUniformLocation(ShaderID, name), 1, false, fMatrixValue(matrix));
+}
+
+void RShader::SetVector2F(const char* name, const RVector2 &vector)
+{
+    SetAsDefault();
+    glUniform2f(glGetUniformLocation(ShaderID, name), vector.X, vector.Y);
+}
+
+void RShader::SetUniformColor(const char* name, const RColor4& color)
+{
+    SetAsDefault();
+    glUniform4i(
+        glGetUniformLocation(ShaderID, name), color.R, color.G, color.B, color.A);
 }

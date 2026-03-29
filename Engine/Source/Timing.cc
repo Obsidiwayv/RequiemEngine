@@ -10,7 +10,7 @@ void RTiming::UpdateDelta()
 
     if (PreviousTime != nullptr)
     {
-        gRenderer->fDeltaTime = (seconds - *PreviousTime) / gRenderer->FrameTimeLimit;
+        RRenderer::Get()->fDeltaTime = (seconds - *PreviousTime) / RRenderer::Get()->FrameTimeLimit;
     }
     PreviousTime = &seconds;
 }

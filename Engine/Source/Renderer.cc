@@ -1,8 +1,10 @@
 #include "Renderer.hpp"
 #include "2d/Scene.hpp"
+#include "Requiem.hpp"
+#include "glad/gl.h"
 #include <string>
 
-RRenderer* gRenderer = nullptr;
+static RRenderer* gRenderer = nullptr;
 
 RRenderer::RRenderer() {}
 
@@ -23,4 +25,18 @@ void RRenderer::Check()
     {
         gRenderer = new RRenderer();
     }
+}
+
+void RRenderer::EnableOrthographicView()
+{
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0.0f, 
+        gRenderer->Engine->Size.width, 
+        gRenderer->Engine->Size.height, 0.0f, 0.0f, 1.0f);
+}
+
+RRenderer* RRenderer::Get()
+{
+    return gRenderer;
 }

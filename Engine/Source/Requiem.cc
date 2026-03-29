@@ -29,19 +29,20 @@ int RGameWindow::InitWindow()
     glfwSwapInterval(1);
 
     RRenderer::Check();
-    gRenderer->Window = Window;
+    RRenderer::Get()->Window = Window;
+    RRenderer::Get()->Engine = this;
 
     while (!glfwWindowShouldClose(Window))
     {
+        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         RTiming::UpdateDelta();
 
-        if (gRenderer && gRenderer->ActiveScene != nullptr) 
+        if (RRenderer::Get() && RRenderer::Get()->ActiveScene != nullptr) 
         {
-            // Rendering before loading is important
-            gRenderer->ActiveScene->Render();
-            if (!gRenderer->ActiveScene->bLoaded) gRenderer->ActiveScene->LoadResources();
+            if (!RRenderer::Get()->ActiveScene->bLoaded) RRenderer::Get()->ActiveScene->LoadResources();
+            RRenderer::Get()->ActiveScene->Render();
         }
 
         glfwSwapBuffers(Window);

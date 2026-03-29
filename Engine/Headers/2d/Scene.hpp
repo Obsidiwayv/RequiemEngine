@@ -1,13 +1,14 @@
 #pragma once
 
+#include "ECS/Entity.hpp"
 #include "Export.hpp"
 #include <string>
 #include <vector>
-#include "Node.hpp"
 
-struct FSceneInfo 
+struct REQUIEM_API FSceneInfo 
 {
     int ActiveObjects;
+    int InActiveObjects;
 };
 
 class REQUIEM_API RScene 
@@ -16,16 +17,16 @@ public:
     RScene(std::string label);
 
     static void Create(RScene* scene);
-    void PushNode(RNode node);
+    static void Load(std::string label);
     void SetLoaded();
-    void LoadResources();
-    virtual void Render() = 0;
+    void Add(REntity ent);
+    virtual void LoadResources();
+    virtual void Render();
 
     std::string GetLabel();
 
-
     FSceneInfo sData;
-    std::vector<RNode> Nodes;
+    std::vector<REntity> Entities;
     bool bLoaded = false;
 private:
     std::string cLabel{};
