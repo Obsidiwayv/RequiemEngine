@@ -2,6 +2,10 @@
 
 #include "Export.hpp"
 
+#define PI_OVER_2 1.57079633
+
+#define PI 0.01745329251994329576923690768489
+
 // https://en.wikipedia.org/wiki/Fast_inverse_square_root
 inline REQUIEM_API float Rsqrt(float num)
 {
@@ -17,4 +21,10 @@ inline REQUIEM_API float Rsqrt(float num)
     Y = Y * (fThreeHalfs - (X2 * Y * Y));
 
     return Y;
+}
+
+
+inline REQUIEM_API float Radians(float deg) 
+{
+    return deg * PI;
 }

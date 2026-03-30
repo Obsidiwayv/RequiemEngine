@@ -53,7 +53,7 @@ void RShader::SetAsDefault()
     glUseProgram(ShaderID);
 }
 
-void RShader::SetMatrix(const char* name, const RMatrix4 matrix)
+void RShader::SetMatrix4(const char* name, const RMatrix4& matrix)
 {
     SetAsDefault();
     glUniformMatrix4fv(

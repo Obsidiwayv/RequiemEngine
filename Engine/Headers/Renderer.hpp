@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Export.hpp"
+#include "render/Camera.hpp"
 #include <string>
 #include <vector>
 
@@ -22,7 +23,8 @@ public:
     /// if it is, then it will make a new renderer instance
     static void Check();
     static RRenderer* Get();
-    static void EnableOrthographicView();
+    static RCamera* GetCameraInstance();
+    static void InitCamera(ECameraType type);
     
     // A vector of scenes
     std::vector<RScene*> Scenes;

@@ -2,6 +2,7 @@
 
 #include "Export.hpp"
 #include "Math/Size.hpp"
+#include "render/Camera.hpp"
 #include <functional>
 
 class REQUIEM_API RGameWindow {

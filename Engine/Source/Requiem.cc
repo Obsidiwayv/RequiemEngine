@@ -1,11 +1,13 @@
+#include "ECS/Entity.hpp"
+#include "Math/Matrix4.hpp"
 #include "Timing.hpp"
 #include "glad/gl.h"
 #include "Requiem.hpp"
 #include "Renderer.hpp"
 #include "2d/Scene.hpp"
+#include "render/Camera.hpp"
 #include <GLFW/glfw3.h>
 #include <functional>
-#include <winsock.h>
 
 int RGameWindow::InitWindow() 
 {
@@ -39,9 +41,33 @@ int RGameWindow::InitWindow()
 
         RTiming::UpdateDelta();
 
+        
         if (RRenderer::Get() && RRenderer::Get()->ActiveScene != nullptr) 
         {
+            RMatrix4 projection = RMatrix4::CreateOrthographic(Size.width, Size.height, 0.1f, 100.f);
+
             if (!RRenderer::Get()->ActiveScene->bLoaded) RRenderer::Get()->ActiveScene->LoadResources();
+
+            if (RRenderer::GetCameraInstance() != nullptr)
+            {
+                RMatrix4 view = RRenderer::GetCameraInstance()->GetViewMatrix();
+                for (REntity ent : RRenderer::Get()->ActiveScene->Entities)
+                {
+                    if (ent.ActiveShader == nullptr) continue;
+
+                    RMatrix4 ModelMatrix;
+                    if (!ent.GetMatrixModel(ModelMatrix)) 
+                    {
+                        continue;
+                    };
+
+                    ent.ActiveShader->SetAsDefault();
+                    ent.ActiveShader->SetMatrix4("view", view);
+                    ent.ActiveShader->SetMatrix4("projection", projection);
+
+                    ent.ActiveShader->SetMatrix4("model", ModelMatrix);
+                }
+            }
             RRenderer::Get()->ActiveScene->Render();
         }
 

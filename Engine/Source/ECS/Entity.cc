@@ -1,19 +1,12 @@
 #include "ECS/Entity.hpp"
 #include <vcruntime_typeinfo.h>
 
-template <typename T>
-T REntity::GetComponent()
+void REntity::Push(RComponent& component)
 {
-    for (const RComponent component : Components)
-    {
-        if (typeid(component) == typeid(T)) 
-        {
-            return component;
-        }
-    }
+    Components.push_back(&component);
 }
 
-void REntity::Push(RComponent component)
+void REntity::SetShader(RShader& shader)
 {
-    Components.push_back(component);
+    ActiveShader = &shader;
 }

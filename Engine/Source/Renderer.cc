@@ -1,10 +1,10 @@
 #include "Renderer.hpp"
 #include "2d/Scene.hpp"
-#include "Requiem.hpp"
-#include "glad/gl.h"
+#include "render/Camera.hpp"
 #include <string>
 
 static RRenderer* gRenderer = nullptr;
+static RCamera* gCamera = nullptr;
 
 RRenderer::RRenderer() {}
 
@@ -27,16 +27,17 @@ void RRenderer::Check()
     }
 }
 
-void RRenderer::EnableOrthographicView()
-{
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    glOrtho(0.0f, 
-        gRenderer->Engine->Size.width, 
-        gRenderer->Engine->Size.height, 0.0f, 0.0f, 1.0f);
-}
-
 RRenderer* RRenderer::Get()
 {
     return gRenderer;
+}
+
+RCamera* RRenderer::GetCameraInstance()
+{
+    return gCamera;
+}
+
+void RRenderer::InitCamera(ECameraType type)
+{
+    gCamera = new RCamera(type);
 }

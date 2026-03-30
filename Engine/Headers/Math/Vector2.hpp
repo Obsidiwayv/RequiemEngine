@@ -93,7 +93,3 @@ public:
     }
 
 };
-namespace RequiemVector {
-static const RVector2 UnitX2(1.0f, 0.0f);
-static const RVector2 UnitY2(0.0f, 1.0f);
-}

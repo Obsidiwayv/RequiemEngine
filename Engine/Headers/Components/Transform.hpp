@@ -2,12 +2,14 @@
 
 #include "ECS/Component.hpp"
 #include "Export.hpp"
-#include "Math/Vector2.hpp"
+#include "Math/Vector3.hpp"
 
 class REQUIEM_API ECS_Transform : public RComponent
 {
 public:
-    RVector2 Position;
-    RVector2 Rotation;
-    RVector2 Scale;
+    RVector3 Position;
+    RVector3 Rotation;
+    RVector3 Scale;
+
+    ECS_Transform();
 };
