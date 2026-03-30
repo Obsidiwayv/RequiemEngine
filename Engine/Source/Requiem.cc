@@ -44,14 +44,14 @@ int RGameWindow::InitWindow()
         
         if (RRenderer::Get() && RRenderer::Get()->ActiveScene != nullptr) 
         {
-            RMatrix4 projection = RMatrix4::CreateOrthographic(Size.width, Size.height, 0.1f, 100.f);
+            RMatrix4 projection = RMatrix4::CreateOrthographic(Size.width, Size.height, -100.0f, 100.f);
 
             if (!RRenderer::Get()->ActiveScene->bLoaded) RRenderer::Get()->ActiveScene->LoadResources();
 
             if (RRenderer::GetCameraInstance() != nullptr)
             {
                 RMatrix4 view = RRenderer::GetCameraInstance()->GetViewMatrix();
-                for (REntity ent : RRenderer::Get()->ActiveScene->Entities)
+                for (REntity& ent : RRenderer::Get()->ActiveScene->Entities)
                 {
                     if (ent.ActiveShader == nullptr) continue;
 

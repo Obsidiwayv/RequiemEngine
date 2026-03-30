@@ -1,12 +1,14 @@
 #include "render/Camera.hpp"
 #include "Math/MathUtil.hpp"
+#include "Math/Matrix4.hpp"
 #include "Math/Vector3.hpp"
 #include <cmath>
 
 RCamera::RCamera(ECameraType type) : 
     CameraType(type), Fov(45.0f), 
     Pitch(0.0f), Yaw(-90.0f),
-    Position(0.0f, 0.0f, 0.0f),
+    // Orthographic fix
+    Position(0.0f, 0.0f, -3.0f),
     AxisX(1.0f, 0.0f, 0.0f),
     AxisY(0.0f, 1.0f, 0.0f),
     AxisZ(0.0f, 0.0f, 1.0f)

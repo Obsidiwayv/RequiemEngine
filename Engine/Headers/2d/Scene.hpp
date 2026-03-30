@@ -19,7 +19,7 @@ public:
     static void Create(RScene* scene);
     static void Load(std::string label);
     void SetLoaded();
-    void Add(REntity ent);
+    void Add(REntity& ent);
     virtual void LoadResources();
     virtual void Render();
 

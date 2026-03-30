@@ -16,7 +16,7 @@ void RScene::Create(RScene* scene)
     RRenderer::Get()->Scenes.push_back(scene);
 }
 
-void RScene::Add(REntity ent)
+void RScene::Add(REntity& ent)
 {
     Entities.push_back(ent);
 }

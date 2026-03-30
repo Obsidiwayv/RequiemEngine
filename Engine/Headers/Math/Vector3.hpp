@@ -16,9 +16,9 @@ public:
     inline RVector3 operator-(const RVector3& val)
     {
         return RVector3(
-            val.X - X, 
-            val.Y - Y, 
-            val.Z - val.Z);
+            X - val.X, 
+            Y - val.Y, 
+            val.Z - Z);
     }
 
     inline RVector3 operator+(const RVector3& val)
@@ -59,12 +59,7 @@ public:
 
         N = Rsqrt(N);
 
-        N = 1.0f / N;
-        RVector3 res(0.0f, 0.0f, 0.0f);
-        res.X *= N;
-        res.Y *= N;
-        res.Z *= N;
-        return res;
+        return RVector3(vec.X * N, vec.Y * N, vec.Z * N);
     }
 
     inline RVector3 Normalize()

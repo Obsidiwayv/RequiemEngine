@@ -141,13 +141,13 @@ public:
 
     inline static RMatrix4 Lookat(RVector3& eye, const RVector3& target, RVector3& upDirection)
     {
-        RVector3 foward = eye - target;
-        foward.Normalize();
+        RVector3 forward = eye - target;
+        forward = forward.Normalize();
 
-        RVector3 left = upDirection.Cross(foward);
-        left.Normalize();
+        RVector3 left = upDirection.Cross(forward);
+        left = left.Normalize();
 
-        RVector3 up = foward.Cross(left);
+        RVector3 up = forward.Cross(left);
 
         RMatrix4 matrix;
 
@@ -157,13 +157,13 @@ public:
         matrix.Elements[1] = up.X;
         matrix.Elements[5] = up.Y;
         matrix.Elements[9] = up.Z;
-        matrix.Elements[2] = foward.X;
-        matrix.Elements[6] = foward.Y;
-        matrix.Elements[10] = foward.Z;
+        matrix.Elements[2] = forward.X;
+        matrix.Elements[6] = forward.Y;
+        matrix.Elements[10] = forward.Z;
 
         matrix.Elements[12] = -left.X * eye.X - left.Y * eye.Y - left.Z * eye.Z;
         matrix.Elements[13] = -up.X * eye.X - up.Y * eye.Y - up.Z * eye.Z;
-        matrix.Elements[14] = -foward.X * eye.X - foward.Y * eye.Y - foward.Z * eye.Z;
+        matrix.Elements[14] = -forward.X * eye.X - forward.Y * eye.Y - forward.Z * eye.Z;
         
         return matrix;
     }
