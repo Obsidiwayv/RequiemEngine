@@ -9,6 +9,7 @@ class RRenderer;
 class RScene;
 
 struct GLFWwindow;
+typedef struct FT_LibraryRec_ *FT_Library;
 class RGameWindow;
 
 class REQUIEM_API RRenderer 
@@ -24,6 +25,8 @@ public:
     static void Check();
     static RRenderer* Get();
     static RCamera* GetCameraInstance();
+    static FT_Library GetFontLibraryInstance();
+    static bool InitFreetype();
     static void InitCamera(ECameraType type);
     
     // A vector of scenes

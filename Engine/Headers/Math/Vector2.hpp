@@ -91,5 +91,4 @@ public:
     {
         return X * vec.Y - Y * vec.X;
     }
-
 };

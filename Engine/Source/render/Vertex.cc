@@ -22,5 +22,11 @@ void RGeometry::Bind()
 
 void RGeometry::DrawArrays()
 {
-    glDrawArrays(GL_TRIANGLES, 0, Verticies.size() / Size);
+    if (Indices.empty())
+    {
+        glDrawArrays(GL_TRIANGLES, 0,  Verticies.size() / Size);
+    } else 
+    {
+        glDrawElements(GL_TRIANGLES, Indices.size(), GL_UNSIGNED_INT, 0);
+    }
 }

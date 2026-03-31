@@ -66,6 +66,12 @@ void RShader::SetVector2F(const char* name, const RVector2 &vector)
     glUniform2f(glGetUniformLocation(ShaderID, name), vector.X, vector.Y);
 }
 
+void RShader::SetUniform3F(const char* name, float x, float y, float z)
+{
+    SetAsDefault();
+    glUniform3f(glGetUniformLocation(ShaderID, name), x, y, z);
+}
+
 void RShader::SetUniformColor(const char* name, const RColor4& color)
 {
     SetAsDefault();

@@ -2,8 +2,9 @@
 
 #include "Export.hpp"
 #include "Math/Size.hpp"
-#include "render/Camera.hpp"
 #include <functional>
+
+struct GLFWwindow;
 
 class REQUIEM_API RGameWindow {
     public:

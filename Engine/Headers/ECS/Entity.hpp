@@ -13,6 +13,8 @@ class REQUIEM_API REntity
 public:
     std::vector<RComponent*> Components;
 
+    REntity(bool bDisableTranslation = false);
+
     RShader* ActiveShader = nullptr;
     RGeometry* Geometry = nullptr;
     bool bEntityActive;
@@ -33,9 +35,11 @@ public:
     void Push(RComponent& component);
     void SetShader(RShader& shader);
 
+    void Draw();
+
     inline bool GetMatrixModel(RMatrix4& matrixOut) 
     {
-        ECS_Transform* transform = GetComponent<ECS_Transform>();
+        RTransformComponent* transform = GetComponent<RTransformComponent>();
         if (transform != nullptr) 
         {
             matrixOut = RMatrix4::CreateScale(transform->Scale)
@@ -47,4 +51,10 @@ public:
         }
         return false;
     }
+};
+
+class REQUIEM_API REntityPrimative 
+{
+public:
+    static void CreatePlane(REntity& ent);
 };

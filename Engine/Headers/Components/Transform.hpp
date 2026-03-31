@@ -4,12 +4,15 @@
 #include "Export.hpp"
 #include "Math/Vector3.hpp"
 
-class REQUIEM_API ECS_Transform : public RComponent
+class REQUIEM_API RTransformComponent : public RComponent
 {
 public:
     RVector3 Position;
     RVector3 Rotation;
     RVector3 Scale;
 
-    ECS_Transform();
+    RTransformComponent();
+
+    /** Only useful in 2D */
+    void SetZLayer(float layer);
 };
