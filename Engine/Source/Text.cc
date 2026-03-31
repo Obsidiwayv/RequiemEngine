@@ -54,6 +54,16 @@ RFontFactory::RFontFactory(const char* fontPath)
     }
     glBindTexture(GL_TEXTURE_2D, 0);
     FT_Done_Face(Face);
+
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
+    glBindVertexArray(VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindVertexArray(0);
 }
 
 void RFontFactory::RenderText(RShader& shader, std::string text, BasicVector2 cords, float scale, RVector3 color)
@@ -78,7 +88,7 @@ void RFontFactory::RenderText(RShader& shader, std::string text, BasicVector2 co
         float verts[6][4] = {
             { fXpos, fYpos + H, 0.0f, 0.0f },
             { fXpos, fYpos, 0.0f, 1.0f },
-            { fXpos + H, fYpos, 1.0f, 1.0f },
+            { fXpos + W, fYpos, 1.0f, 1.0f },
 
             { fXpos, fYpos + H, 0.0f, 0.0f },
             { fXpos + W, fYpos, 1.0f, 1.0f },

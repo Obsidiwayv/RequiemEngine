@@ -1,16 +1,15 @@
 #include "Timing.hpp"
 #include "Renderer.hpp"
 #include <chrono>
-#include <ctime>
 
 void RTiming::UpdateDelta()
 {
     std::chrono::time_point<std::chrono::system_clock> now = std::chrono::system_clock::now();
-    time_t seconds = std::chrono::system_clock::to_time_t(now);
-
-    if (PreviousTime != nullptr)
+    if (!bFirstFrame) 
     {
-        RRenderer::Get()->fDeltaTime = (seconds - *PreviousTime) / RRenderer::Get()->FrameTimeLimit;
+        std::chrono::duration<float> delta = now - PreviousTime;
+        RRenderer::Get()->fDeltaTime = delta.count();
     }
-    PreviousTime = &seconds;
+    PreviousTime = now;
+    bFirstFrame = false;
 }

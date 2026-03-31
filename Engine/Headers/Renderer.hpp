@@ -39,7 +39,7 @@ public:
     RGameWindow* Engine = nullptr;
 
     // Frame time limit to calcute fDeltaTime
-    float FrameTimeLimit = 60.0;
+    float FrameTimeLimit = 60.0 / 1.0f;
     
     // Delta time calculated w/FrameTimeLimit
     float fDeltaTime = 0;

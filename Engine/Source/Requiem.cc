@@ -13,6 +13,11 @@
 
 FSize ViewportSize { 0, 0 };
 
+FSize GetViewportSize()
+{
+    return ViewportSize;
+}
+
 void UseSizeCallback(GLFWwindow* window, int w, int h)
 {
     ViewportSize.width = w;
@@ -42,6 +47,9 @@ int RGameWindow::InitWindow()
     gladLoadGL(glfwGetProcAddress);
     glfwSetFramebufferSizeCallback(Window, UseSizeCallback);
     glfwSwapInterval(1);
+
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     RRenderer::Check();
     RRenderer::Get()->Window = Window;

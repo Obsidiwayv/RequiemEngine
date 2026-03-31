@@ -15,3 +15,5 @@ class REQUIEM_API RGameWindow {
         FSize Size;
         const char* WindowTitle;
 };
+
+FSize REQUIEM_API GetViewportSize();
