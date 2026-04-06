@@ -29,6 +29,11 @@ void REntity::Draw()
     Geometry->DrawArrays();
 }
 
+void REntity::SetEntityType(EEntityType type)
+{
+    Type = type;
+}
+
 void REntityPrimative::CreatePlane(REntity& ent)
 {
     RGeometry* geometry = new RGeometry(3);
@@ -44,4 +49,9 @@ void REntityPrimative::CreatePlane(REntity& ent)
     };
     geometry->buffer.Init();
     ent.Geometry = geometry;
+}
+
+bool REntity::UsesModel()
+{
+    return Type == EEntityType::TYPE_GEOMETRY;
 }

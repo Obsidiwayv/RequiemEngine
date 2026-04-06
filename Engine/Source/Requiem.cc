@@ -85,11 +85,19 @@ int RGameWindow::InitWindow()
                     if (!ent.GetMatrixModel(ModelMatrix)) continue;
 
                     ent.ActiveShader->SetAsDefault();
-                    ent.ActiveShader->SetMatrix4("view", view);
                     ent.ActiveShader->SetMatrix4("projection", projection);
 
-                    ent.ActiveShader->SetMatrix4("model", ModelMatrix);
-                    ent.Draw();
+                    if (ent.UsesModel())
+                    {
+                        ent.ActiveShader->SetMatrix4("view", view);
+                        ent.ActiveShader->SetMatrix4("model", ModelMatrix);
+                    }
+
+                    // Could be a camera, or text
+                    if (ent.Geometry != nullptr) 
+                    {
+                        ent.Draw();
+                    }
                 }
             }
             RRenderer::Get()->ActiveScene->Render();

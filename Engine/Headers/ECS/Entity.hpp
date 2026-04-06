@@ -8,6 +8,12 @@
 #include "render/Vertex.hpp"
 #include <vector>
 
+enum EEntityType 
+{
+    TYPE_GEOMETRY,
+    TYPE_TEXT
+};
+
 class REQUIEM_API REntity 
 {
 public:
@@ -18,6 +24,7 @@ public:
     RShader* ActiveShader = nullptr;
     RGeometry* Geometry = nullptr;
     bool bEntityActive;
+    EEntityType Type;
 
     template<typename T>
     T* GetComponent()
@@ -34,8 +41,11 @@ public:
 
     void Push(RComponent& component);
     void SetShader(RShader& shader);
-
+    void SetEntityType(EEntityType type);
     void Draw();
+
+    bool UsesModel();
+
 
     inline bool GetMatrixModel(RMatrix4& matrixOut) 
     {

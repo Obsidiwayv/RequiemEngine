@@ -1,10 +1,9 @@
 #pragma once
 
+#include "ECS/Entity.hpp"
 #include "Export.hpp"
-#include "Math/MathUtil.hpp"
 #include "Math/Vector2.hpp"
 #include "Math/Vector3.hpp"
-#include "render/Shader.hpp"
 #include <map>
 #include <string>
 
@@ -23,7 +22,7 @@ class REQUIEM_API RFontFactory
 public:
     RFontFactory(const char* fontPath);
     std::map<char, FCharacter> Characters;
-    void RenderText(RShader& shader, std::string text, BasicVector2 cords, float scale, RVector3 color);
+    void RenderText(REntity& textEntity, std::string text, RVector3 color);
 private:
     std::string FontName;
     FT_Face Face;

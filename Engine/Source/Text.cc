@@ -1,9 +1,12 @@
 #include "Text.hpp"
+#include "Math/Matrix4.hpp"
 #include "Math/Vector2.hpp"
+#include "Math/Vector3.hpp"
 #include "NMB/NMB.hpp"
 #include "Renderer.hpp"
 #include "freetype/freetype.h"
 #include "glad/gl.h"
+#include <cmath>
 #include <iostream>
 
 RFontFactory::RFontFactory(const char* fontPath)
@@ -66,43 +69,55 @@ RFontFactory::RFontFactory(const char* fontPath)
     glBindVertexArray(0);
 }
 
-void RFontFactory::RenderText(RShader& shader, std::string text, BasicVector2 cords, float scale, RVector3 color)
+void RFontFactory::RenderText(REntity& textEntity, std::string text, RVector3 color)
 {
-    shader.SetUniform3F("textColor", color.X, color.Y, color.Z);
+    RTransformComponent* transform = textEntity.GetComponent<RTransformComponent>();
+    textEntity.ActiveShader->SetUniform3F("textColor", color.X, color.Y, color.Z);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(VAO);
 
+    float AngleAtan = atan2f(transform->Position.X, transform->Position.Y);
+    RMatrix4 rotate = RMatrix4::CreateRotationZ(AngleAtan);
+
+    RMatrix4 origin = RMatrix4::CreateTranslation(
+        *new RVector3(transform->Position.X, transform->Position.Y, 0.0f));
+
     std::string::const_iterator c;
+    float fCharX = 0.0f;
     for (c = text.begin(); c != text.end(); c++)
     {
         auto it = Characters.find(*c);
         if (it == Characters.end()) continue;
         FCharacter ch = it->second;
 
-        float fXpos = cords.x + ch.Bearing.X * scale;
-        float fYpos = cords.y - (ch.Size.Y - ch.Bearing.Y) * scale;
+        float w = ch.Size.X * transform->Scale.X;
+        float h = ch.Size.Y * transform->Scale.X;
+        float xRelative = fCharX + ch.Bearing.X * transform->Scale.X;
+        float yRelative = (ch.Size.Y - ch.Bearing.Y) * transform->Scale.X;
 
-        float W = ch.Size.X * scale;
-        float H = ch.Size.Y * scale;
-
-        float verts[6][4] = {
-            { fXpos, fYpos + H, 0.0f, 0.0f },
-            { fXpos, fYpos, 0.0f, 1.0f },
-            { fXpos + W, fYpos, 1.0f, 1.0f },
-
-            { fXpos, fYpos + H, 0.0f, 0.0f },
-            { fXpos + W, fYpos, 1.0f, 1.0f },
-            { fXpos + W, fYpos + H, 1.0f, 0.0f }
+        float vertices[6][4] = {
+            { xRelative,     yRelative + h,   0.0f, 0.0f },            
+            { xRelative,     yRelative,       0.0f, 1.0f },
+            { xRelative + w, yRelative,       1.0f, 1.0f },
+            { xRelative,     yRelative + h,   0.0f, 0.0f },
+            { xRelative + w, yRelative,       1.0f, 1.0f },
+            { xRelative + w, yRelative + h,   1.0f, 0.0f }           
         };
 
         glBindTexture(GL_TEXTURE_2D, ch.TextureID);
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
-        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(verts), verts);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
 
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glDrawArrays(GL_TRIANGLES, 0, 6);
 
-        cords.x += (ch.Advance >> 6) * scale;
+        fCharX += (ch.Advance >> 6) * transform->Scale.X;
+
+        RMatrix4 scale = RMatrix4::CreateScale(*new RVector3(w, h, 1.0f));
+        RMatrix4 translation = RMatrix4::CreateScale(*new RVector3(xRelative, yRelative, 0.0f));
+
+        RMatrix4 model = scale * translation * origin;
+        textEntity.ActiveShader->SetMatrix4("model", model);
     }
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
