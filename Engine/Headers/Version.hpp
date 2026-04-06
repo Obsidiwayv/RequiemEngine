@@ -1,7 +1,5 @@
 #pragma once
 
-#include "AK/AkWwiseSDKVersion.h"
-
 // Required for check
 #define REQUIEM_VERSION 0
 
@@ -11,8 +9,8 @@
 // Follows the year format
 #define REQUIEM_ENGINE_RELEASE 26
 
-// Re-Export of the wwise sound engine release year
-#define REQUIEM_SOUND_ENGINE_RELEASE AK_WWISESDK_VERSION_MAJOR
+// Sound engine version
+#define REQUIEM_SOUND_ENGINE_RELEASE 01
 
 // Engine graphical capabilities
 #define REQUIEM_CAPABILITY_OPENGL 1

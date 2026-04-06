@@ -6,7 +6,6 @@
 #include "Renderer.hpp"
 #include "freetype/freetype.h"
 #include "glad/gl.h"
-#include <cmath>
 #include <iostream>
 
 RFontFactory::RFontFactory(const char* fontPath)
@@ -75,13 +74,7 @@ void RFontFactory::RenderText(REntity& textEntity, std::string text, RVector3 co
     textEntity.ActiveShader->SetUniform3F("textColor", color.X, color.Y, color.Z);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(VAO);
-
-    float AngleAtan = atan2f(transform->Position.X, transform->Position.Y);
-    RMatrix4 rotate = RMatrix4::CreateRotationZ(AngleAtan);
-
-    RMatrix4 origin = RMatrix4::CreateTranslation(
-        *new RVector3(transform->Position.X, transform->Position.Y, 0.0f));
-
+    
     std::string::const_iterator c;
     float fCharX = 0.0f;
     for (c = text.begin(); c != text.end(); c++)
@@ -89,12 +82,12 @@ void RFontFactory::RenderText(REntity& textEntity, std::string text, RVector3 co
         auto it = Characters.find(*c);
         if (it == Characters.end()) continue;
         FCharacter ch = it->second;
-
+        
         float w = ch.Size.X * transform->Scale.X;
         float h = ch.Size.Y * transform->Scale.X;
         float xRelative = fCharX + ch.Bearing.X * transform->Scale.X;
-        float yRelative = (ch.Size.Y - ch.Bearing.Y) * transform->Scale.X;
-
+        float yRelative = transform->Position.Y - (ch.Size.Y - ch.Bearing.Y) * transform->Scale.X;
+        
         float vertices[6][4] = {
             { xRelative,     yRelative + h,   0.0f, 0.0f },            
             { xRelative,     yRelative,       0.0f, 1.0f },
@@ -103,21 +96,20 @@ void RFontFactory::RenderText(REntity& textEntity, std::string text, RVector3 co
             { xRelative + w, yRelative,       1.0f, 1.0f },
             { xRelative + w, yRelative + h,   1.0f, 0.0f }           
         };
+        
+        RMatrix4 scale = RMatrix4::CreateScale(*new RVector3(w, h, 1.0f));
+        RMatrix4 translation = RMatrix4::CreateTranslation(*new RVector3(xRelative, yRelative, 0.0f));
+
+        RMatrix4 model = scale * translation;
+        textEntity.ActiveShader->SetMatrix4("model", model);
 
         glBindTexture(GL_TEXTURE_2D, ch.TextureID);
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
         glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
-
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glDrawArrays(GL_TRIANGLES, 0, 6);
-
+        
         fCharX += (ch.Advance >> 6) * transform->Scale.X;
-
-        RMatrix4 scale = RMatrix4::CreateScale(*new RVector3(w, h, 1.0f));
-        RMatrix4 translation = RMatrix4::CreateScale(*new RVector3(xRelative, yRelative, 0.0f));
-
-        RMatrix4 model = scale * translation * origin;
-        textEntity.ActiveShader->SetMatrix4("model", model);
     }
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);

@@ -5,7 +5,7 @@ RTransformComponent::RTransformComponent() :
     Position(RVector3(0.0f, 0.0f, 0.0f)),
     Rotation(RVector3(0.0f, 0.0f, 0.0f)),
     // ??????????????????????? i dont know why this is happening
-    Scale(RVector3(250.0f, 250.0f, 1.0f)) 
+    Scale(RVector3(0.1f, 0.1f, 1.0f)) 
 {}
 
 void RTransformComponent::SetZLayer(float layer)
