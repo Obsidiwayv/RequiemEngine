@@ -11,6 +11,8 @@ public:
     RVector3 Rotation;
     RVector3 Scale;
 
+    float BigScale = 0.0f;
+
     RTransformComponent();
 
     /** Only useful in 2D */

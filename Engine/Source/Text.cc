@@ -1,11 +1,16 @@
 #include "Text.hpp"
+#include "Components/TextProperties.hpp"
 #include "Math/Matrix4.hpp"
+#include "Math/Size.hpp"
 #include "Math/Vector2.hpp"
 #include "Math/Vector3.hpp"
 #include "NMB/NMB.hpp"
 #include "Renderer.hpp"
+#include "Requiem.hpp"
 #include "freetype/freetype.h"
+#include "freetype/ftimage.h"
 #include "glad/gl.h"
+#include <cstdio>
 #include <iostream>
 
 RFontFactory::RFontFactory(const char* fontPath)
@@ -14,7 +19,7 @@ RFontFactory::RFontFactory(const char* fontPath)
     {
         NMB::show("Freetype", "Unable to initialize font", NMB::Icon::ICON_ERROR);
     }
-    FT_Set_Pixel_Sizes(Face, 0, 48);
+    FT_Set_Pixel_Sizes(Face, 0, 32);
 
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
@@ -68,48 +73,57 @@ RFontFactory::RFontFactory(const char* fontPath)
     glBindVertexArray(0);
 }
 
-void RFontFactory::RenderText(REntity& textEntity, std::string text, RVector3 color)
+void RFontFactory::RenderText(RTextEntity& textEntity, std::string text, RVector3 color)
 {
     RTransformComponent* transform = textEntity.GetComponent<RTransformComponent>();
+    RTextProperties* Properties = textEntity.GetComponent<RTextProperties>();
+
     textEntity.ActiveShader->SetUniform3F("textColor", color.X, color.Y, color.Z);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(VAO);
     
     std::string::const_iterator c;
-    float fCharX = 0.0f;
+    float fCharX = transform->Position.X;
+
+    FSize ViewportSize = GetViewportSize();
+    RMatrix4 projection = RMatrix4::CreateOrthographic(
+        ViewportSize.width, ViewportSize.height, DEFAULT_Z_NEAR, DEFAULT_Z_FAR);
+
     for (c = text.begin(); c != text.end(); c++)
     {
         auto it = Characters.find(*c);
         if (it == Characters.end()) continue;
         FCharacter ch = it->second;
         
-        float w = ch.Size.X * transform->Scale.X;
-        float h = ch.Size.Y * transform->Scale.X;
-        float xRelative = fCharX + ch.Bearing.X * transform->Scale.X;
-        float yRelative = transform->Position.Y - (ch.Size.Y - ch.Bearing.Y) * transform->Scale.X;
+        float w = ch.Size.X * transform->BigScale;
+        float h = ch.Size.Y * transform->BigScale;
+        
+        float xRelative = Properties->Kerning * fCharX + ch.Bearing.X * transform->BigScale;
+        float yRelative = transform->Position.Y - (ch.Size.Y - ch.Bearing.Y) * transform->BigScale;
         
         float vertices[6][4] = {
             { xRelative,     yRelative + h,   0.0f, 0.0f },            
             { xRelative,     yRelative,       0.0f, 1.0f },
             { xRelative + w, yRelative,       1.0f, 1.0f },
+
             { xRelative,     yRelative + h,   0.0f, 0.0f },
             { xRelative + w, yRelative,       1.0f, 1.0f },
-            { xRelative + w, yRelative + h,   1.0f, 0.0f }           
+            { xRelative + w, yRelative + h,   1.0f, 0.0f } 
         };
-        
-        RMatrix4 scale = RMatrix4::CreateScale(*new RVector3(w, h, 1.0f));
-        RMatrix4 translation = RMatrix4::CreateTranslation(*new RVector3(xRelative, yRelative, 0.0f));
 
-        RMatrix4 model = scale * translation;
-        textEntity.ActiveShader->SetMatrix4("model", model);
+        RVector3 TranslationVector(xRelative , yRelative, 0.0f);
+        RMatrix4 translation = RMatrix4::CreateTranslation(TranslationVector);
+
+        textEntity.ActiveShader->SetMatrix4("model", translation);
+        textEntity.ActiveShader->SetMatrix4("projection", projection);
 
         glBindTexture(GL_TEXTURE_2D, ch.TextureID);
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
         glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glDrawArrays(GL_TRIANGLES, 0, 6);
-        
-        fCharX += (ch.Advance >> 6) * transform->Scale.X;
+
+        fCharX += (ch.Advance >> 6) * transform->BigScale;
     }
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);

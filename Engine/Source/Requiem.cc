@@ -70,7 +70,7 @@ int RGameWindow::InitWindow()
         
         if (RRenderer::Get() && RRenderer::Get()->ActiveScene != nullptr) 
         {
-            RMatrix4 projection = RMatrix4::CreateOrthographic(ViewportSize.width, ViewportSize.height, -100.0f, 100.f);
+            RMatrix4 projection = RMatrix4::CreateOrthographic(ViewportSize.width, ViewportSize.height, DEFAULT_Z_NEAR, DEFAULT_Z_FAR);
 
             if (!RRenderer::Get()->ActiveScene->bLoaded) RRenderer::Get()->ActiveScene->LoadResources();
 

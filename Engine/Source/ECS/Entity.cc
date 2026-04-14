@@ -1,5 +1,6 @@
 #include "ECS/Entity.hpp"
 #include "Components/Transform.hpp"
+#include "Components/TextProperties.hpp"
 #include "render/Vertex.hpp"
 #include <vcruntime_typeinfo.h>
 
@@ -54,4 +55,9 @@ void REntityPrimative::CreatePlane(REntity& ent)
 bool REntity::UsesModel()
 {
     return Type == EEntityType::TYPE_GEOMETRY;
+}
+
+RTextEntity::RTextEntity()
+{
+    Push(*new RTextProperties());
 }

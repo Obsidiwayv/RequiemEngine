@@ -6,6 +6,9 @@
 
 struct GLFWwindow;
 
+#define DEFAULT_Z_NEAR -100.0f
+#define DEFAULT_Z_FAR 100.0f
+
 class REQUIEM_API RGameWindow {
     public:
         int InitWindow();

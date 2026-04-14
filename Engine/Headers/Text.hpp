@@ -22,7 +22,7 @@ class REQUIEM_API RFontFactory
 public:
     RFontFactory(const char* fontPath);
     std::map<char, FCharacter> Characters;
-    void RenderText(REntity& textEntity, std::string text, RVector3 color);
+    void RenderText(RTextEntity& textEntity, std::string text, RVector3 color);
 private:
     std::string FontName;
     FT_Face Face;

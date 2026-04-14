@@ -68,3 +68,9 @@ class REQUIEM_API REntityPrimative
 public:
     static void CreatePlane(REntity& ent);
 };
+
+class REQUIEM_API RTextEntity : public REntity
+{
+public:
+    RTextEntity();
+};

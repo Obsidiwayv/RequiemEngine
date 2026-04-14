@@ -124,6 +124,14 @@ public:
     inline static RMatrix4 CreateTranslation(RVector3& translation)
     {
         RMatrix4 matrix = RMatrix4();
+            matrix.Elements[12] = translation.X;
+            matrix.Elements[13] = translation.Y;
+            matrix.Elements[14] = translation.Z;
+        return matrix;
+    }
+
+    inline static RMatrix4 CreateTranslation(RMatrix4& matrix, RVector3& translation)
+    {
         matrix.Elements[12] = translation.X;
         matrix.Elements[13] = translation.Y;
         matrix.Elements[14] = translation.Z;
@@ -133,6 +141,14 @@ public:
     inline static RMatrix4 CreateScale(RVector3& scale)
     {
         RMatrix4 matrix = RMatrix4();
+            matrix.Elements[0] = scale.X;
+            matrix.Elements[5] = scale.Y;
+            matrix.Elements[10] = scale.Z;
+        return matrix;
+    }
+
+    inline static RMatrix4 CreateScale(RMatrix4& matrix, RVector3& scale) 
+    {
         matrix.Elements[0] = scale.X;
         matrix.Elements[5] = scale.Y;
         matrix.Elements[10] = scale.Z;
